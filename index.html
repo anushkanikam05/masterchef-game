@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-Minute MasterChef: Chaos Kitchen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="game">
+
+    <!-- START SCREEN -->
+    <div id="start-screen">
+      <div class="start-icon">🍳</div>
+      <h1>1-Minute MasterChef</h1>
+      <p>Drag ingredients into the right station and cook before the timer runs out!</p>
+      <div class="recipe-preview">
+        <b>Recipes to try:</b><br />
+        🍕 bread + cheese + tomato → Oven<br />
+        🥤 banana + milk → Blender<br />
+        🍮 milk + sugar → Pan<br />
+        🥞 egg + flour + milk → Pan<br />
+        🎂 egg + flour + sugar → Oven<br />
+        🍲 chicken + onion + rice → Oven
+      </div>
+      <button id="start-btn">▶ Start Cooking</button>
+    </div>
+
+    <!-- TOP BAR -->
+    <div id="topbar">
+      <div class="game-title">🍴 Chaos Kitchen</div>
+      <div id="timer-box">60</div>
+      <div class="top-right">
+        <div id="score-box">Score: <span id="score-val">0</span></div>
+        <button class="pause-btn" id="pause-btn">⏸</button>
+      </div>
+    </div>
+
+    <!-- HINT BOX -->
+    <div id="hint-box">Pick ingredients and cook something delicious!</div>
+
+    <!-- COOKING STATIONS -->
+    <div id="stations">
+      <div class="station" id="pan-station"
+        ondragover="onOver(event,'pan')"
+        ondragleave="onLeave(event,'pan')"
+        ondrop="onDrop(event,'pan')">
+        <div class="st-icon">🍳</div>
+        <div class="st-name">Pan</div>
+        <div class="st-slots" id="pan-slots"></div>
+        <button class="cook-btn" id="pan-btn" onclick="cook('pan')">Cook!</button>
+      </div>
+
+      <div class="station" id="oven-station"
+        ondragover="onOver(event,'oven')"
+        ondragleave="onLeave(event,'oven')"
+        ondrop="onDrop(event,'oven')">
+        <div class="st-icon">🔥</div>
+        <div class="st-name">Oven</div>
+        <div class="st-slots" id="oven-slots"></div>
+        <button class="cook-btn" id="oven-btn" onclick="cook('oven')">Bake!</button>
+      </div>
+
+      <div class="station" id="blender-station"
+        ondragover="onOver(event,'blender')"
+        ondragleave="onLeave(event,'blender')"
+        ondrop="onDrop(event,'blender')">
+        <div class="st-icon">🌀</div>
+        <div class="st-name">Blender</div>
+        <div class="st-slots" id="blender-slots"></div>
+        <button class="cook-btn" id="blender-btn" onclick="cook('blender')">Blend!</button>
+      </div>
+
+      <div class="station plate-station" id="plate-station">
+        <div class="st-icon">🍽️</div>
+        <div class="st-name">Plate</div>
+        <div class="st-slots" id="plate-slots">
+          <span class="plate-empty">Cooked dishes appear here</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INGREDIENT TRAY -->
+    <div id="tray">
+      <div id="tray-title">🧺 Your Ingredients — drag to a station</div>
+      <div id="ingredients-row"></div>
+      <div id="recipe-hint"></div>
+    </div>
+
+    <!-- RESULT OVERLAY -->
+    <div id="result-overlay">
+      <div id="result-icon">🍕</div>
+      <div id="result-dish">Pizza</div>
+      <div id="result-pts">+20 points</div>
+      <div id="judge-box">
+        <div id="judge-name">Gordon Ramsay says...</div>
+        <div id="judge-quote">"Finally, something edible!"</div>
+      </div>
+      <button id="restart-btn">🍳 Cook Again!</button>
+    </div>
+
+  </div><!-- end #game -->
+
+  <script src="script.js"></script>
+</body>
+</html>

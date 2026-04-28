@@ -1,0 +1,578 @@
+/* ===========================
+   1-Minute MasterChef: Chaos Kitchen
+   style.css
+=========================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  background: #f5ede0;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 12px 40px;
+}
+
+/* ======= GAME WRAPPER ======= */
+#game {
+  background: #fdf6ee;
+  border: 1px solid #e8d8c4;
+  border-radius: 20px;
+  padding: 20px;
+  width: 100%;
+  max-width: 780px;
+  position: relative;
+  overflow: hidden;
+  min-height: 560px;
+  box-shadow: 0 8px 32px rgba(180,140,90,0.10);
+}
+
+/* ======= START SCREEN ======= */
+#start-screen {
+  position: absolute;
+  inset: 0;
+  background: #fdf6ee;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 20;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.start-icon {
+  font-size: 60px;
+  line-height: 1;
+}
+
+#start-screen h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #2c2c2a;
+  letter-spacing: -0.5px;
+}
+
+#start-screen p {
+  font-size: 15px;
+  color: #5f5e5a;
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+.recipe-preview {
+  background: #e1f5ee;
+  border: 1px solid #9fe1cb;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 13px;
+  color: #085041;
+  text-align: left;
+  line-height: 1.9;
+  max-width: 300px;
+}
+
+.recipe-preview b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+#start-btn {
+  background: #1d9e75;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.2px;
+}
+
+#start-btn:hover {
+  background: #0f6e56;
+  transform: translateY(-1px);
+}
+
+#start-btn:active {
+  transform: scale(0.97);
+}
+
+/* ======= TOP BAR ======= */
+#topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 10px;
+}
+
+.game-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #2c2c2a;
+  letter-spacing: -0.3px;
+}
+
+#timer-box {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 6px 20px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c2c2a;
+  min-width: 80px;
+  text-align: center;
+  letter-spacing: 1px;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+#timer-box.urgent {
+  color: #e24b4a;
+  border-color: #f09595;
+  animation: pulse 0.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.top-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#score-box {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: #444441;
+}
+
+#score-box span {
+  font-weight: 700;
+  font-size: 18px;
+  color: #1d9e75;
+}
+
+.pause-btn {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #5f5e5a;
+  transition: background 0.15s;
+}
+
+.pause-btn:hover {
+  background: #f1efe8;
+}
+
+/* ======= HINT BOX ======= */
+#hint-box {
+  background: #e1f5ee;
+  border: 1px solid #9fe1cb;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #085041;
+  text-align: center;
+  margin-bottom: 14px;
+  min-height: 34px;
+  transition: background 0.3s;
+}
+
+/* ======= COOKING STATIONS ======= */
+#stations {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.station {
+  background: #fff;
+  border: 2px dashed #c8d8e8;
+  border-radius: 14px;
+  padding: 10px 8px 10px;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
+  transition: border-color 0.2s, background 0.2s, transform 0.1s;
+  position: relative;
+}
+
+.station.over {
+  border-color: #1d9e75;
+  background: #f0fbf6;
+  transform: scale(1.02);
+}
+
+.plate-station {
+  border-color: #fac775;
+  background: #fffbf0;
+  cursor: default;
+}
+
+.plate-station:hover {
+  border-color: #ef9f27;
+}
+
+.st-icon {
+  font-size: 30px;
+  margin-bottom: 4px;
+  line-height: 1;
+}
+
+.st-name {
+  font-size: 12px;
+  color: #5f5e5a;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.st-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  min-height: 38px;
+  width: 100%;
+}
+
+.plate-empty {
+  font-size: 11px;
+  color: #aaa;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Cook button */
+.cook-btn {
+  margin-top: 7px;
+  background: #1d9e75;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: none;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.cook-btn:hover {
+  background: #0f6e56;
+}
+
+.cook-btn:active {
+  transform: scale(0.96);
+}
+
+.cook-btn.show {
+  display: block;
+}
+
+/* ======= SLOT CHIPS (inside stations) ======= */
+.slot-chip {
+  background: #eaf3de;
+  border: 1px solid #c0dd97;
+  border-radius: 16px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #3b6d11;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.slot-chip .rm {
+  cursor: pointer;
+  color: #639922;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 2px;
+  line-height: 1;
+  transition: color 0.1s;
+}
+
+.slot-chip .rm:hover {
+  color: #e24b4a;
+}
+
+.plated-chip {
+  background: #e1f5ee;
+  border: 1px solid #9fe1cb;
+  border-radius: 16px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #085041;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+/* ======= INGREDIENT TRAY ======= */
+#tray {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+#tray-title {
+  font-size: 12px;
+  color: #888780;
+  margin-bottom: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+#ingredients-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 46px;
+}
+
+#recipe-hint {
+  font-size: 11px;
+  color: #888780;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ======= INGREDIENT CHIPS ======= */
+.ing-chip {
+  background: #e6f1fb;
+  border: 1px solid #b5d4f4;
+  border-radius: 22px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.15s, opacity 0.2s, box-shadow 0.15s;
+  white-space: nowrap;
+  color: #0c447c;
+  font-weight: 500;
+}
+
+.ing-chip:hover:not(.used) {
+  transform: scale(1.06);
+  box-shadow: 0 2px 8px rgba(55,138,221,0.18);
+}
+
+.ing-chip:active:not(.used) {
+  cursor: grabbing;
+  transform: scale(1.09);
+}
+
+.ing-chip.mystery {
+  background: #faeeda;
+  border-color: #fac775;
+  color: #633806;
+  animation: mysteryPop 0.5s ease-out;
+}
+
+@keyframes mysteryPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  80% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.ing-chip.used {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ======= RESULT OVERLAY ======= */
+#result-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(253, 246, 238, 0.97);
+  border-radius: 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 10;
+  padding: 30px;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+#result-overlay.show {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+#result-icon {
+  font-size: 62px;
+  line-height: 1;
+  animation: bounceIn 0.5s ease-out;
+}
+
+@keyframes bounceIn {
+  0%   { transform: scale(0.4); }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+#result-dish {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c2c2a;
+}
+
+#result-pts {
+  font-size: 15px;
+  color: #5f5e5a;
+}
+
+#judge-box {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 14px 20px;
+  max-width: 340px;
+  text-align: center;
+}
+
+#judge-name {
+  font-size: 12px;
+  color: #888780;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+#judge-quote {
+  font-size: 15px;
+  color: #2c2c2a;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+#restart-btn {
+  background: #1d9e75;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 28px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#restart-btn:hover {
+  background: #0f6e56;
+  transform: translateY(-1px);
+}
+
+/* ======= FX ANIMATIONS ======= */
+.sparkle-fx {
+  position: absolute;
+  pointer-events: none;
+  font-size: 26px;
+  z-index: 8;
+  animation: sparkAnim 0.7s ease-out forwards;
+}
+
+@keyframes sparkAnim {
+  0%   { transform: scale(0) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1.8) rotate(200deg); opacity: 0; }
+}
+
+.smoke-fx {
+  position: absolute;
+  pointer-events: none;
+  font-size: 26px;
+  z-index: 8;
+  animation: smokeAnim 0.8s ease-out forwards;
+}
+
+@keyframes smokeAnim {
+  0%   { transform: translateY(0); opacity: 0.9; }
+  100% { transform: translateY(-36px); opacity: 0; }
+}
+
+/* ======= DRAGGING GHOST ======= */
+.drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.88;
+  transform: scale(1.08);
+  border-radius: 22px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #e6f1fb;
+  border: 1px solid #b5d4f4;
+  color: #0c447c;
+  white-space: nowrap;
+}
+
+.drag-ghost.mystery {
+  background: #faeeda;
+  border-color: #fac775;
+  color: #633806;
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 600px) {
+  #stations {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .game-title {
+    flex: 1 0 100%;
+    font-size: 14px;
+  }
+
+  #timer-box {
+    font-size: 20px;
+    padding: 5px 14px;
+  }
+
+  .ing-chip {
+    font-size: 12px;
+    padding: 5px 11px;
+  }
+
+  #start-screen h1 {
+    font-size: 22px;
+  }
+}
